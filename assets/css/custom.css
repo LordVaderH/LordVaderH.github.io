@@ -1,79 +1,55 @@
-/* 深空暗调基底 + 顶部青紫微光 + 极细科技网格 */
+/* 纯粹的哑光暗色基底 + 等宽数字对齐 */
 .dark body {
-  background-color: #090d16 !important;
-  background-image:
-    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(56, 189, 248, 0.18), transparent 70%),
-    radial-gradient(ellipse 50% 35% at 80% 10%, rgba(129, 140, 248, 0.12), transparent 65%),
-    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-  background-attachment: fixed;
+  background-color: #0b0d11 !important;
+  background-image: none !important;
+  font-variant-numeric: tabular-nums;
 }
 
-/* 加深顶部吸顶导航磨砂底色，解决滚动压字问题 */
+/* 顶部导航栏：仅保留磨砂和 1px 细分割线，解决滚屏压字 */
 .dark #menu-blur {
-  background-color: rgba(9, 13, 22, 0.88) !important;
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background-color: rgba(11, 13, 17, 0.85) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* 主标题冰蓝金属渐变 + 柔光 */
-.dark main h1 {
-  background: linear-gradient(135deg, #ffffff 25%, #bae6fd 65%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
-  filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.2));
-}
-
-/* 首屏头像光环与悬停放大 */
-.dark main img.rounded-full {
-  border: 2px solid rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 28px rgba(56, 189, 248, 0.28);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.dark main img.rounded-full:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 38px rgba(56, 189, 248, 0.48);
-}
-
-/* 磨砂玻璃卡片 + 悬停上浮与霓虹微光边框 */
+/* 文章卡片：无阴影无发光，仅靠 1px 细边框与悬停微提亮区分层次 */
 .dark .article-link--card,
 .dark section.grid > article,
 .dark div.grid > article,
 .dark section.grid > a.rounded {
-  background: rgba(15, 23, 42, 0.62) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(148, 163, 184, 0.16) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.25s ease,
-              box-shadow 0.25s ease,
-              background 0.25s ease;
+  background: rgba(255, 255, 255, 0.025) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .dark .article-link--card:hover,
 .dark section.grid > article:hover,
 .dark div.grid > article:hover,
 .dark section.grid > a.rounded:hover {
-  transform: translateY(-4px);
-  background: rgba(15, 23, 42, 0.85) !important;
-  border-color: rgba(56, 189, 248, 0.55) !important;
-  box-shadow:
-    0 12px 30px -8px rgba(56, 189, 248, 0.28),
-    inset 0 1px 0 rgba(56, 189, 248, 0.25);
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
 }
 
-/* 按钮悬停微光 */
-.dark a > button {
-  transition: all 0.25s ease;
+/* 中文正文行距与干净的暗色表格 */
+.prose {
+  line-height: 1.8;
 }
 
-.dark a > button:hover {
-  border-color: rgba(56, 189, 248, 0.7) !important;
-  box-shadow: 0 0 18px rgba(56, 189, 248, 0.3);
-  transform: translateY(-1px);
+.dark .prose table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .prose thead th {
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dark .prose tbody td {
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
