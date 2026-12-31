@@ -12,6 +12,7 @@ title = "LordVaderH 的博客"
 
   [params.author]
     name = "LordVaderH"
+    image = "img/avatar.png"
     headline = "分享感受，整理思绪"
     links = [
       { github = "https://github.com/LordVaderH" }
