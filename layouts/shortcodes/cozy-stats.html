@@ -1,0 +1,56 @@
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $totalCount := len $posts -}}
+{{- $sorted := $posts.ByDate.Reverse -}}
+{{- $latestYear := 2026 -}}
+{{- $latestPost := false -}}
+{{- if gt $totalCount 0 -}}
+  {{- $latestPost = index $sorted 0 -}}
+  {{- $latestYear = $latestPost.Date.Year -}}
+{{- end -}}
+{{- if le $latestYear 2026 -}}
+<div class="cozy-notes">
+  <a class="cozy-note cozy-note--butter" href="/posts/2026-annual-summary/">
+    <span class="cozy-note-tag">2026 下半年学习</span>
+    <strong class="cozy-note-num">413.5<small>小时</small></strong>
+    <span class="cozy-note-sub">7月—12月 · 月均 68.9h</span>
+  </a>
+  <a class="cozy-note cozy-note--peach" href="/posts/2026-annual-summary/">
+    <span class="cozy-note-tag">2026 Q4 阅读</span>
+    <strong class="cozy-note-num">10<small>本书</small></strong>
+    <span class="cozy-note-sub">翻看年度书单 →</span>
+  </a>
+  <a class="cozy-note cozy-note--matcha" href="/posts/">
+    <span class="cozy-note-tag">2026 累计小记</span>
+    <strong class="cozy-note-num">{{ $totalCount }}<small>篇</small></strong>
+    <span class="cozy-note-sub">按年份自动归档 →</span>
+  </a>
+</div>
+{{- else -}}
+{{- $hours := 0.0 -}}
+{{- $books := 0 -}}
+{{- $yearCount := 0 -}}
+{{- range $sorted -}}
+  {{- if eq .Date.Year $latestYear -}}
+    {{- $yearCount = add $yearCount 1 -}}
+    {{- with .Params.study_hours -}}{{- $hours = add $hours (float .) -}}{{- end -}}
+    {{- with .Params.books_read -}}{{- $books = add $books (int .) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+<div class="cozy-notes">
+  <a class="cozy-note cozy-note--butter" href="{{ $latestPost.RelPermalink }}">
+    <span class="cozy-note-tag">{{ $latestYear }} 累计学习</span>
+    <strong class="cozy-note-num">{{ printf "%.1f" $hours }}<small>小时</small></strong>
+    <span class="cozy-note-sub">更新至 {{ $latestPost.Date.Format "01-02" }} →</span>
+  </a>
+  <a class="cozy-note cozy-note--peach" href="{{ $latestPost.RelPermalink }}">
+    <span class="cozy-note-tag">{{ $latestYear }} 累计阅读</span>
+    <strong class="cozy-note-num">{{ $books }}<small>本书</small></strong>
+    <span class="cozy-note-sub">查看最新记录 →</span>
+  </a>
+  <a class="cozy-note cozy-note--matcha" href="/posts/">
+    <span class="cozy-note-tag">{{ $latestYear }} 已发小记</span>
+    <strong class="cozy-note-num">{{ $yearCount }}<small>篇</small></strong>
+    <span class="cozy-note-sub">全站累计 {{ $totalCount }} 篇 →</span>
+  </a>
+</div>
+{{- end -}}

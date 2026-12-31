@@ -1,5 +1,4 @@
 ---
-title: "LordVaderH 的小窝"
 description: "读书、学习与日常足迹"
 ---
 
@@ -29,21 +28,5 @@ description: "读书、学习与日常足迹"
       </svg>
     </div>
   </div>
-  <div class="cozy-notes">
-    <a class="cozy-note cozy-note--butter" href="/posts/2026-annual-summary/">
-      <span class="cozy-note-tag">2026 下半年学习</span>
-      <strong class="cozy-note-num">413.5<small>小时</small></strong>
-      <span class="cozy-note-sub">7月—12月 · 月均 68.9h</span>
-    </a>
-    <a class="cozy-note cozy-note--peach" href="/posts/2026-annual-summary/">
-      <span class="cozy-note-tag">2026 Q4 阅读</span>
-      <strong class="cozy-note-num">10<small>本书</small></strong>
-      <span class="cozy-note-sub">翻看年度书单 →</span>
-    </a>
-    <a class="cozy-note cozy-note--matcha" href="/posts/">
-      <span class="cozy-note-tag">累计发布小记</span>
-      <strong class="cozy-note-num">{{< post-count >}}<small>篇</small></strong>
-      <span class="cozy-note-sub">按年份自动归档 →</span>
-    </a>
-  </div>
+  {{< cozy-stats >}}
 </div>
