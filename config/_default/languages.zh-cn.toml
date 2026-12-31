@@ -1,0 +1,18 @@
+disabled = false
+languageName = "简体中文"
+weight = 1
+title = "LordVaderH 的博客"
+
+[params]
+  displayName = "中文"
+  isoCode = "zh-cn"
+  rtl = false
+  dateFormat = "2006-01-02"
+  description = "分享感受，整理思绪"
+
+  [params.author]
+    name = "LordVaderH"
+    headline = "分享感受，整理思绪"
+    links = [
+      { github = "https://github.com/LordVaderH" }
+    ]
