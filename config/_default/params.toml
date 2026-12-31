@@ -42,7 +42,7 @@ enableCodeCopy = true
 [list]
   showHero = false
   showBreadcrumbs = true
-  showSummary = true
+  showSummary = false
   showCards = true
   groupByYear = true
   cardView = true

@@ -6,7 +6,7 @@ enableRobotsTXT = true
 summaryLength = 0
 
 [pagination]
-  pagerSize = 10
+  pagerSize = 12
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
