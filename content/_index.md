@@ -6,7 +6,7 @@ description: "读书、学习与日常足迹"
 <div class="not-prose cozy-hero">
   <div class="cozy-welcome">
     <div class="cozy-copy">
-      <span class="cozy-pill">欢迎来坐坐 · 2026</span>
+      <span class="cozy-pill">欢迎来坐坐 · 持续记录中</span>
       <h1 class="cozy-title">LordVaderH 的小窝</h1>
       <p class="cozy-desc">记下认真读完的书、一点点攒起来的学习时长，以及每个阶段的真实足迹。</p>
     </div>
@@ -31,19 +31,19 @@ description: "读书、学习与日常足迹"
   </div>
   <div class="cozy-notes">
     <a class="cozy-note cozy-note--butter" href="/posts/2026-annual-summary/">
-      <span class="cozy-note-tag">下半年计时学习</span>
+      <span class="cozy-note-tag">2026 下半年学习</span>
       <strong class="cozy-note-num">413.5<small>小时</small></strong>
       <span class="cozy-note-sub">7月—12月 · 月均 68.9h</span>
     </a>
     <a class="cozy-note cozy-note--peach" href="/posts/2026-annual-summary/">
-      <span class="cozy-note-tag">第四季度已读</span>
+      <span class="cozy-note-tag">2026 Q4 阅读</span>
       <strong class="cozy-note-num">10<small>本书</small></strong>
       <span class="cozy-note-sub">翻看年度书单 →</span>
     </a>
     <a class="cozy-note cozy-note--matcha" href="/posts/">
-      <span class="cozy-note-tag">月度足迹</span>
-      <strong class="cozy-note-num">2026<small>归档</small></strong>
-      <span class="cozy-note-sub">逛逛全部小记 →</span>
+      <span class="cozy-note-tag">累计发布小记</span>
+      <strong class="cozy-note-num">{{< post-count >}}<small>篇</small></strong>
+      <span class="cozy-note-sub">按年份自动归档 →</span>
     </a>
   </div>
 </div>

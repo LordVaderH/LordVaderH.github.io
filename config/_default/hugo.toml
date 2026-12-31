@@ -1,8 +1,10 @@
 baseURL = "https://lordvaderh.github.io/"
 theme = "blowfish"
 defaultContentLanguage = "zh-cn"
+timeZone = "Asia/Shanghai"
 hasCJKLanguage = true
 enableRobotsTXT = true
+buildFuture = true
 summaryLength = 0
 
 [pagination]
