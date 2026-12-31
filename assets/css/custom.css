@@ -1,176 +1,328 @@
+/* === 奶油浅色模式（默认主风格） === */
 :root {
-  --lv-bg: #fafafa;
-  --lv-surface: #ffffff;
-  --lv-surface-hover: #f4f4f5;
-  --lv-border: rgba(0, 0, 0, 0.09);
-  --lv-border-hover: rgba(0, 0, 0, 0.24);
-  --lv-text: #111111;
-  --lv-muted: #666666;
+  --cozy-bg: #fdf7ef;
+  --cozy-dot: #eadbc8;
+  --cozy-card: #ffffff;
+  --cozy-card-soft: #fffaf3;
+  --cozy-border: #f0dfd0;
+  --cozy-border-hover: #f2a68d;
+  --cozy-text: #4a372d;
+  --cozy-muted: #8b7365;
+  --cozy-accent: #e07a5f;
+  --cozy-accent-soft: #fff0e8;
+  --cozy-shadow: 0 8px 24px -8px rgba(176, 126, 92, 0.14);
+  --cozy-shadow-hover: 0 14px 28px -8px rgba(224, 122, 95, 0.22);
+  --note-butter-bg: #fff8dc;
+  --note-butter-bd: #f5df98;
+  --note-peach-bg: #fff0eb;
+  --note-peach-bd: #f8cfc2;
+  --note-matcha-bg: #edf7f1;
+  --note-matcha-bd: #c2e2d0;
 }
 
+/* === 热可可暖棕夜间模式（手动切换夜灯时保持温馨） === */
 .dark {
-  --lv-bg: #0a0a0b;
-  --lv-surface: #111113;
-  --lv-surface-hover: #17171a;
-  --lv-border: rgba(255, 255, 255, 0.09);
-  --lv-border-hover: rgba(255, 255, 255, 0.26);
-  --lv-text: #f3f4f6;
-  --lv-muted: #8a8f98;
+  --cozy-bg: #1f1916;
+  --cozy-dot: #332924;
+  --cozy-card: #2a221e;
+  --cozy-card-soft: #322823;
+  --cozy-border: #3f332c;
+  --cozy-border-hover: #e5987e;
+  --cozy-text: #f5ebe1;
+  --cozy-muted: #bca99c;
+  --cozy-accent: #f09d84;
+  --cozy-accent-soft: rgba(240, 157, 132, 0.14);
+  --cozy-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.35);
+  --cozy-shadow-hover: 0 14px 28px -8px rgba(0, 0, 0, 0.5);
+  --note-butter-bg: #352d20;
+  --note-butter-bd: #57482f;
+  --note-peach-bg: #372522;
+  --note-peach-bd: #5c3a35;
+  --note-matcha-bg: #223029;
+  --note-matcha-bd: #395446;
 }
 
-/* 1. 基底与等宽数字 */
+/* 1. 暖奶油波点纸背景与圆润排版 */
 body {
+  background-color: var(--cozy-bg) !important;
+  background-image: radial-gradient(var(--cozy-dot) 1.25px, transparent 1.25px) !important;
+  background-size: 24px 24px !important;
+  color: var(--cozy-text) !important;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Rounded Mplus 1c", system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
-.dark body {
-  background-color: var(--lv-bg) !important;
-  color: var(--lv-text);
+/* 2. 顶部奶泡毛玻璃导航栏 */
+#menu-blur {
+  background-color: rgba(253, 247, 239, 0.88) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1.5px dashed var(--cozy-border);
 }
 
-/* 2. 顶部吸顶导航：干净磨砂 + 细底线，彻底不压字 */
 .dark #menu-blur {
-  background-color: rgba(10, 10, 11, 0.86) !important;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--lv-border);
+  background-color: rgba(31, 25, 22, 0.88) !important;
 }
 
-/* 3. 首页首屏与数据看板 */
-.lv-hero {
-  padding: 2.25rem 0 2.5rem;
-  border-bottom: 1px solid var(--lv-border);
-  margin-bottom: 2.25rem;
+header a,
+header button {
+  color: var(--cozy-text) !important;
 }
 
-.lv-kicker {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  color: var(--lv-muted);
-  margin-bottom: 0.75rem;
+header a:hover,
+header button:hover {
+  color: var(--cozy-accent) !important;
 }
 
-.lv-title {
-  font-size: clamp(2rem, 4.5vw, 2.75rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-  color: var(--lv-text);
-  margin: 0 0 0.75rem;
+/* 3. 首屏手账大卡片 */
+.cozy-hero {
+  margin: 1rem 0 2.5rem;
 }
 
-.lv-desc {
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--lv-muted);
-  max-width: 38rem;
-  margin: 0 0 1.75rem;
-}
-
-.lv-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.85rem;
+.cozy-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2rem 2.25rem;
+  border-radius: 28px;
+  background: var(--cozy-card);
+  border: 2px solid var(--cozy-border);
+  box-shadow: var(--cozy-shadow);
+  margin-bottom: 1.25rem;
 }
 
 @media (max-width: 640px) {
-  .lv-grid {
+  .cozy-welcome {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 1.75rem 1.4rem;
+  }
+}
+
+.cozy-pill {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: var(--cozy-accent-soft);
+  color: var(--cozy-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+.cozy-title {
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--cozy-text);
+  margin: 0 0 0.6rem;
+  line-height: 1.25;
+}
+
+.cozy-desc {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--cozy-muted);
+  margin: 0;
+  max-width: 34rem;
+}
+
+.cozy-mascot {
+  flex-shrink: 0;
+  width: 108px;
+  height: 108px;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cozy-welcome:hover .cozy-mascot {
+  transform: rotate(-5deg) scale(1.06);
+}
+
+/* 4. 三色手账便签看板 */
+.cozy-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .cozy-notes {
     grid-template-columns: 1fr;
   }
 }
 
-.lv-tile {
+.cozy-note {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  padding: 1.15rem 1.25rem;
-  border-radius: 10px;
-  background: var(--lv-surface);
-  border: 1px solid var(--lv-border);
+  gap: 0.3rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: 22px;
   text-decoration: none !important;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
 }
 
-.lv-tile:hover {
-  background: var(--lv-surface-hover);
-  border-color: var(--lv-border-hover);
-  transform: translateY(-2px);
+.cozy-note--butter {
+  background: var(--note-butter-bg);
+  border: 2px solid var(--note-butter-bd);
 }
 
-.lv-label {
-  font-size: 0.8rem;
-  color: var(--lv-muted);
+.cozy-note--peach {
+  background: var(--note-peach-bg);
+  border: 2px solid var(--note-peach-bd);
 }
 
-.lv-value {
+.cozy-note--matcha {
+  background: var(--note-matcha-bg);
+  border: 2px solid var(--note-matcha-bd);
+}
+
+.cozy-note:hover {
+  transform: translateY(-5px) rotate(-0.8deg);
+  box-shadow: var(--cozy-shadow-hover);
+}
+
+.cozy-note:nth-child(even):hover {
+  transform: translateY(-5px) rotate(0.8deg);
+}
+
+.cozy-note-tag {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cozy-muted);
+}
+
+.cozy-note-num {
   font-size: 1.85rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  color: var(--lv-text);
+  font-weight: 800;
+  color: var(--cozy-text);
+  line-height: 1.25;
 }
 
-.lv-value small {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--lv-muted);
+.cozy-note-num small {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--cozy-muted);
   margin-left: 0.2rem;
 }
 
-.lv-meta {
-  font-size: 0.78rem;
-  color: var(--lv-muted);
-  margin-top: 0.2rem;
+.cozy-note-sub {
+  font-size: 0.8rem;
+  color: var(--cozy-muted);
+  margin-top: 0.15rem;
 }
 
-/* 4. 文章列表行：克制边框与悬停微亮 */
-.dark article.article-link--simple,
-.dark section.space-y-10 article {
-  padding: 0.9rem 1.1rem;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  transition: background-color 0.18s ease, border-color 0.18s ease;
+/* 5. 文章列表：圆润饱满的奶白便签条 */
+article.article-link--simple,
+section.space-y-10 article {
+  background: var(--cozy-card) !important;
+  border: 1.5px solid var(--cozy-border) !important;
+  border-radius: 20px !important;
+  padding: 1.1rem 1.35rem !important;
+  margin-bottom: 0.85rem !important;
+  box-shadow: var(--cozy-shadow);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 0.2s ease,
+              box-shadow 0.25s ease;
 }
 
-.dark article.article-link--simple:hover,
-.dark section.space-y-10 article:hover {
-  background-color: var(--lv-surface);
-  border-color: var(--lv-border);
+article.article-link--simple:hover,
+section.space-y-10 article:hover {
+  transform: translateY(-3px);
+  border-color: var(--cozy-border-hover) !important;
+  box-shadow: var(--cozy-shadow-hover);
 }
 
-/* 5. 正文排版与暗色细框表格 */
+/* 6. 标题、标签胶囊与按钮暖色化 */
+main h1,
+main h2,
+main h3 {
+  color: var(--cozy-text) !important;
+}
+
+a > button {
+  background: var(--cozy-card) !important;
+  color: var(--cozy-text) !important;
+  border: 2px solid var(--cozy-border) !important;
+  border-radius: 999px !important;
+  padding: 0.5rem 1.4rem !important;
+  font-weight: 600;
+  box-shadow: var(--cozy-shadow);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 0.2s ease,
+              color 0.2s ease;
+}
+
+a > button:hover {
+  transform: translateY(-2px);
+  border-color: var(--cozy-accent) !important;
+  color: var(--cozy-accent) !important;
+}
+
+span.rounded-md {
+  border-radius: 999px !important;
+  border-color: var(--cozy-border) !important;
+  background-color: var(--cozy-accent-soft) !important;
+  color: var(--cozy-accent) !important;
+}
+
+/* 7. 文章正文阅读纸张与暖色圆角表格 */
 .prose {
-  line-height: 1.85;
+  color: var(--cozy-text);
+  line-height: 1.9;
 }
 
-.dark .prose table {
+.prose a {
+  color: var(--cozy-accent);
+  text-decoration-color: var(--cozy-border-hover);
+}
+
+.prose hr {
+  border-top: 2px dashed var(--cozy-border);
+}
+
+.prose table {
   width: 100%;
-  border-collapse: collapse;
-  border: 1px solid var(--lv-border);
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1.5px solid var(--cozy-border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--cozy-card);
+  box-shadow: var(--cozy-shadow);
 }
 
-.dark .prose thead th {
-  background: var(--lv-surface);
-  color: var(--lv-text);
-  padding: 0.65rem 0.9rem;
-  border-bottom: 1px solid var(--lv-border-hover);
+.prose thead th {
+  background: var(--cozy-card-soft);
+  color: var(--cozy-text);
+  padding: 0.75rem 1rem;
+  border-bottom: 1.5px solid var(--cozy-border);
 }
 
-.dark .prose tbody td {
-  padding: 0.6rem 0.9rem;
-  border-bottom: 1px solid var(--lv-border);
+.prose tbody td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px dashed var(--cozy-border);
 }
 
-/* 6. 按钮统一样式 */
-.dark a > button {
-  background: var(--lv-surface) !important;
-  border: 1px solid var(--lv-border) !important;
-  color: var(--lv-text) !important;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+.prose tbody tr:last-child td {
+  border-bottom: none;
 }
 
-.dark a > button:hover {
-  background: var(--lv-surface-hover) !important;
-  border-color: var(--lv-border-hover) !important;
+.prose tbody tr:hover {
+  background: var(--cozy-accent-soft);
+}
+
+/* 8. 暖色圆润滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cozy-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cozy-border-hover);
+  border-radius: 999px;
 }

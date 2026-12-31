@@ -1,5 +1,5 @@
 [[main]]
-  name = "归档"
+  name = "小记"
   pageRef = "posts"
   weight = 10
 
