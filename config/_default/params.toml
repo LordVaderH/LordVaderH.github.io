@@ -11,38 +11,34 @@ enableCodeCopy = true
 [footer]
   showMenu = true
   showCopyright = true
-  showThemeAttribution = true
+  showThemeAttribution = false
   showAppearanceSwitcher = true
   showScrollToTop = true
 
 [homepage]
-  layout = "background"
+  layout = "page"
   showRecent = true
   showRecentItems = 6
   showMoreLink = true
   showMoreLinkDest = "/posts/"
-  cardView = true
-  cardViewScreenWidth = false
-  layoutBackgroundBlur = true
+  cardView = false
 
 [article]
   showDate = true
-  showAuthor = true
-  showHero = true
-  heroStyle = "background"
-  layoutBackgroundBlur = true
+  showAuthor = false
+  showHero = false
   showBreadcrumbs = true
   showReadingTime = true
   showTableOfContents = true
   showTaxonomies = true
   showWordCount = true
   showPagination = true
-  showSummary = true
+  showSummary = false
 
 [list]
   showHero = false
   showBreadcrumbs = true
   showSummary = false
-  showCards = true
+  showCards = false
   groupByYear = true
-  cardView = true
+  cardView = false

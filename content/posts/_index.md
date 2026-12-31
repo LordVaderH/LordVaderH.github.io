@@ -1,4 +1,4 @@
 ---
-title: "文章归档"
-description: "按时间整理的月度与年度记录"
+title: "归档"
+description: "按时间记录的月度与年度数据"
 ---

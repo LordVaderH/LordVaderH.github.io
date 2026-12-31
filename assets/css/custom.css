@@ -1,55 +1,176 @@
-/* 纯粹的哑光暗色基底 + 等宽数字对齐 */
-.dark body {
-  background-color: #0b0d11 !important;
-  background-image: none !important;
+:root {
+  --lv-bg: #fafafa;
+  --lv-surface: #ffffff;
+  --lv-surface-hover: #f4f4f5;
+  --lv-border: rgba(0, 0, 0, 0.09);
+  --lv-border-hover: rgba(0, 0, 0, 0.24);
+  --lv-text: #111111;
+  --lv-muted: #666666;
+}
+
+.dark {
+  --lv-bg: #0a0a0b;
+  --lv-surface: #111113;
+  --lv-surface-hover: #17171a;
+  --lv-border: rgba(255, 255, 255, 0.09);
+  --lv-border-hover: rgba(255, 255, 255, 0.26);
+  --lv-text: #f3f4f6;
+  --lv-muted: #8a8f98;
+}
+
+/* 1. 基底与等宽数字 */
+body {
   font-variant-numeric: tabular-nums;
 }
 
-/* 顶部导航栏：仅保留磨砂和 1px 细分割线，解决滚屏压字 */
+.dark body {
+  background-color: var(--lv-bg) !important;
+  color: var(--lv-text);
+}
+
+/* 2. 顶部吸顶导航：干净磨砂 + 细底线，彻底不压字 */
 .dark #menu-blur {
-  background-color: rgba(11, 13, 17, 0.85) !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(10, 10, 11, 0.86) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--lv-border);
 }
 
-/* 文章卡片：无阴影无发光，仅靠 1px 细边框与悬停微提亮区分层次 */
-.dark .article-link--card,
-.dark section.grid > article,
-.dark div.grid > article,
-.dark section.grid > a.rounded {
-  background: rgba(255, 255, 255, 0.025) !important;
-  border: 1px solid rgba(255, 255, 255, 0.09) !important;
-  box-shadow: none !important;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+/* 3. 首页首屏与数据看板 */
+.lv-hero {
+  padding: 2.25rem 0 2.5rem;
+  border-bottom: 1px solid var(--lv-border);
+  margin-bottom: 2.25rem;
 }
 
-.dark .article-link--card:hover,
-.dark section.grid > article:hover,
-.dark div.grid > article:hover,
-.dark section.grid > a.rounded:hover {
-  background: rgba(255, 255, 255, 0.05) !important;
-  border-color: rgba(255, 255, 255, 0.24) !important;
+.lv-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--lv-muted);
+  margin-bottom: 0.75rem;
 }
 
-/* 中文正文行距与干净的暗色表格 */
+.lv-title {
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--lv-text);
+  margin: 0 0 0.75rem;
+}
+
+.lv-desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--lv-muted);
+  max-width: 38rem;
+  margin: 0 0 1.75rem;
+}
+
+.lv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .lv-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lv-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 10px;
+  background: var(--lv-surface);
+  border: 1px solid var(--lv-border);
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.lv-tile:hover {
+  background: var(--lv-surface-hover);
+  border-color: var(--lv-border-hover);
+  transform: translateY(-2px);
+}
+
+.lv-label {
+  font-size: 0.8rem;
+  color: var(--lv-muted);
+}
+
+.lv-value {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--lv-text);
+}
+
+.lv-value small {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--lv-muted);
+  margin-left: 0.2rem;
+}
+
+.lv-meta {
+  font-size: 0.78rem;
+  color: var(--lv-muted);
+  margin-top: 0.2rem;
+}
+
+/* 4. 文章列表行：克制边框与悬停微亮 */
+.dark article.article-link--simple,
+.dark section.space-y-10 article {
+  padding: 0.9rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.dark article.article-link--simple:hover,
+.dark section.space-y-10 article:hover {
+  background-color: var(--lv-surface);
+  border-color: var(--lv-border);
+}
+
+/* 5. 正文排版与暗色细框表格 */
 .prose {
-  line-height: 1.8;
+  line-height: 1.85;
 }
 
 .dark .prose table {
   width: 100%;
   border-collapse: collapse;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--lv-border);
 }
 
 .dark .prose thead th {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--lv-surface);
+  color: var(--lv-text);
   padding: 0.65rem 0.9rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid var(--lv-border-hover);
 }
 
 .dark .prose tbody td {
   padding: 0.6rem 0.9rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--lv-border);
+}
+
+/* 6. 按钮统一样式 */
+.dark a > button {
+  background: var(--lv-surface) !important;
+  border: 1px solid var(--lv-border) !important;
+  color: var(--lv-text) !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.dark a > button:hover {
+  background: var(--lv-surface-hover) !important;
+  border-color: var(--lv-border-hover) !important;
 }

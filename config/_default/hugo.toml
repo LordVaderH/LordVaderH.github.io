@@ -6,7 +6,12 @@ enableRobotsTXT = true
 summaryLength = 0
 
 [pagination]
-  pagerSize = 12
+  pagerSize = 15
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
